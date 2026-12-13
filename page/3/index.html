@@ -28,7 +28,7 @@
 </a><a href=/posts/network/ class=sidebar-category-btn><span>网络技术</span>
 <span class=sidebar-category-btn__count>35</span>
 </a><a href=/posts/mibee-oss/ class=sidebar-category-btn><span>我的开源</span>
-<span class=sidebar-category-btn__count>35</span>
+<span class=sidebar-category-btn__count>36</span>
 </a><a href=/posts/physical-world/ class=sidebar-category-btn><span>物理世界开发</span>
 <span class=sidebar-category-btn__count>36</span>
 </a><a href=/posts/incus/ class=sidebar-category-btn><span>虚拟化与运维</span>
@@ -41,7 +41,14 @@
 </a><a href=/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/ class="tag-cloud__item tag-size-sm"><span>计算机视觉</span>
 </a><a href=/tags/onvif/ class="tag-cloud__item tag-size-sm"><span>onvif</span>
 </a><a href=/tags/incus/ class="tag-cloud__item tag-size-xs"><span>incus</span>
-</a><a href=/tags/linux/ class="tag-cloud__item tag-size-xs"><span>linux</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/posts/incus/incus-storage-memory-budget/>小机器的存储选型与内存预算</a></h2><div class=post-card__meta><time datetime=2026-11-04>November 4, 2026</time>
+</a><a href=/tags/linux/ class="tag-cloud__item tag-size-xs"><span>linux</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/posts/incus/incus-move-migration/>incus move：一条命令背后的迁移真相</a></h2><div class=post-card__meta><time datetime=2026-11-06>November 6, 2026</time>
+<span class=post-card__reading-time>4 分钟阅读</span></div><div class=post-card__summary>这是整个系列最核心的一篇：我要的「通过指令就能迁移」最终落到一条命令上——incus move &lt;实例> --target &lt;成员>。但这条命令的语义、边界和容易误解的地方，值得单独一篇讲透。</div><div class=post-card__tags><a href=/tags/incus/ class=tag-chip>Incus</a>
+<a href=/tags/%E8%BF%81%E7%A7%BB/ class=tag-chip>迁移</a>
+<a href=/tags/%E9%9B%86%E7%BE%A4/ class=tag-chip>集群</a></div><a href=/posts/incus/incus-move-migration/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/incus/incus-cross-node-network-ovn/>迁过去网不通？两个 incusbr0 的二层陷阱</a></h2><div class=post-card__meta><time datetime=2026-11-05>November 5, 2026</time>
+<span class=post-card__reading-time>4 分钟阅读</span></div><div class=post-card__summary>集群组好了、incus move 也顺了，然后撞上组集群后的第二个大坑：实例从 node1 迁到 node2，IP 一变、网络一断，「迁移成功」瞬间变成「迁移事故」。这篇讲清楚为什么，以及三条解法里我为什么选 OVN。</div><div class=post-card__tags><a href=/tags/incus/ class=tag-chip>Incus</a>
+<a href=/tags/%E7%BD%91%E7%BB%9C/ class=tag-chip>网络</a>
+<a href=/tags/ovn/ class=tag-chip>OVN</a>
+<a href=/tags/bridge/ class=tag-chip>Bridge</a></div><a href=/posts/incus/incus-cross-node-network-ovn/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/incus/incus-storage-memory-budget/>小机器的存储选型与内存预算</a></h2><div class=post-card__meta><time datetime=2026-11-04>November 4, 2026</time>
 <span class=post-card__reading-time>4 分钟阅读</span></div><div class=post-card__summary>存储后端决定的不只是性能，还有迁移是停机还是在线这件事——这是这篇最重要的一句话。顺带把小机器的内存预算算清楚：ZFS 不限量就是隐形内存刺客。</div><div class=post-card__tags><a href=/tags/incus/ class=tag-chip>Incus</a>
 <a href=/tags/zfs/ class=tag-chip>ZFS</a>
 <a href=/tags/btrfs/ class=tag-chip>Btrfs</a>
@@ -76,36 +83,25 @@
 <span class=post-card__reading-time>5 分钟阅读</span></div><div class=post-card__summary>环境是一组小机器、Debian 13 (trixie)。这篇的价值不在「怎么装」（官方文档都有），而在哪几步会真的卡住——以下每一条都是实机部署时真踩过、或者真会卡住人的点。</div><div class=post-card__tags><a href=/tags/incus/ class=tag-chip>Incus</a>
 <a href=/tags/debian/ class=tag-chip>Debian</a>
 <a href=/tags/zfs/ class=tag-chip>ZFS</a>
-<a href=/tags/%E9%83%A8%E7%BD%B2/ class=tag-chip>部署</a></div><a href=/posts/incus/incus-debian13-install-pitfalls/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/mibee-oss/mibee-nvr-v0.13.1-store-v0.14.1/>MiBeeNvr 发版记录：商店上线 0.13.1，仓库已到 0.14.1</a></h2><div class=post-card__meta><time datetime=2026-10-31>October 31, 2026</time>
-<span class=post-card__reading-time>6 分钟阅读</span></div><div class=post-card__summary>10 月 30 日，MiBeeNvr 的两个发布渠道在同一天各走了一步：GitHub 仓库打出 v0.14.1；飞牛（fnOS）应用商店完成了 v0.13.1 的审核并上线。九月底递入驻申请时还没回音（上一次发版记录里记过一笔），这次审核加上线压在同一天完成，速度出乎意料。只是过审的版本已经落后仓库两步——0.14.0 和 0.14.1 都还没进商店。</div><div class=post-card__tags><a href=/tags/mibeenvr/ class=tag-chip>MiBeeNvr</a>
-<a href=/tags/nvr/ class=tag-chip>NVR</a>
+<a href=/tags/%E9%83%A8%E7%BD%B2/ class=tag-chip>部署</a></div><a href=/posts/incus/incus-debian13-install-pitfalls/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/mibee-oss/mibee-nvr-v0.1-to-v0.13.1/>MiBeeNvr：从 v0.1.0 到 v0.14.1</a></h2><div class=post-card__meta><time datetime=2026-10-31>October 31, 2026</time>
+<span class=post-card__reading-time>41 分钟阅读</span></div><div class=post-card__summary>MiBeeNvr 是一套为家用摄像头场景开发的 NVR，2026 年 5 月 6 日发布 v0.1.0，10 月 19 日发到 v0.13.1，五个多月迭代了十三个版本。这篇把 v0.1.0 到 v0.13.1 的发布记录按时间线合并成一篇：每一步做了什么，为什么这么做。讲法上每个机制先白话、再上图、最后给参数；v0.13.0 的性能实测单独成篇，见文末链接。</div><div class=post-card__tags><a href=/tags/nvr/ class=tag-chip>NVR</a>
+<a href=/tags/go/ class=tag-chip>Go</a>
+<a href=/tags/rtsp/ class=tag-chip>RTSP</a>
 <a href=/tags/onvif/ class=tag-chip>ONVIF</a>
 <a href=/tags/gb28181/ class=tag-chip>GB28181</a>
+<a href=/tags/%E5%B0%8F%E7%B1%B3%E6%91%84%E5%83%8F%E5%A4%B4/ class=tag-chip>小米摄像头</a>
+<a href=/tags/%E8%87%AA%E9%80%82%E5%BA%94%E5%BD%95%E5%83%8F/ class=tag-chip>自适应录像</a>
+<a href=/tags/%E5%AD%90%E7%A0%81%E6%B5%81/ class=tag-chip>子码流</a>
+<a href=/tags/h.265/ class=tag-chip>H.265</a>
+<a href=/tags/%E5%BB%B6%E6%97%B6%E6%91%84%E5%BD%B1/ class=tag-chip>延时摄影</a>
+<a href=/tags/%E8%BD%AC%E7%A0%81/ class=tag-chip>转码</a>
+<a href=/tags/%E8%A7%82%E6%B5%8B%E6%80%A7/ class=tag-chip>观测性</a>
 <a href=/tags/%E9%A3%9E%E7%89%9B/ class=tag-chip>飞牛</a>
-<a href=/tags/nas/ class=tag-chip>NAS</a>
-<a href=/tags/go/ class=tag-chip>Go</a>
-<a href=/tags/%E5%BC%80%E6%BA%90/ class=tag-chip>开源</a></div><a href=/posts/mibee-oss/mibee-nvr-v0.13.1-store-v0.14.1/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/incus/incus-what-and-why/>认识 Incus：一个引擎，两种形态</a></h2><div class=post-card__meta><time datetime=2026-10-30>October 30, 2026</time>
+<a href=/tags/%E5%BC%80%E6%BA%90/ class=tag-chip>开源</a></div><a href=/posts/mibee-oss/mibee-nvr-v0.1-to-v0.13.1/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/incus/incus-what-and-why/>认识 Incus：一个引擎，两种形态</a></h2><div class=post-card__meta><time datetime=2026-10-30>October 30, 2026</time>
 <span class=post-card__reading-time>5 分钟阅读</span></div><div class=post-card__summary>手头有一组小机器，底层 Debian 13。这个系列记录把它们从裸机一路玩到「多集群 + 自研控制台」的全过程：概念、部署、集群、存储、网络、迁移、生态调研，最后自研。正好赶上 Incus 7.0.2 LTS 刚发布——一个支持到 2031 年 6 月 的 LTS 版本，起点刚刚好。</div><div class=post-card__tags><a href=/tags/incus/ class=tag-chip>Incus</a>
 <a href=/tags/lxc/ class=tag-chip>LXC</a>
 <a href=/tags/%E8%99%9A%E6%8B%9F%E5%8C%96/ class=tag-chip>虚拟化</a>
-<a href=/tags/debian/ class=tag-chip>Debian</a></div><a href=/posts/incus/incus-what-and-why/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/physical-world/thermal-spectral-defect-detection/>热成像与光谱怎么发现问题：从测温原理到设备选型</a></h2><div class=post-card__meta><time datetime=2026-10-30>October 30, 2026</time>
-<span class=post-card__reading-time>26 分钟阅读</span></div><div class=post-card__summary>可见光摄像头回答"有没有、是什么"，热成像回答"哪里热、热多少"，光谱回答"这是什么材料、状态正不正常"。设备出毛病，往往在这三个通道里留下不同的痕迹：接头松了先发热，绝缘劣化先放电（紫外），材料受潮先变光谱反射率。前两篇《双光谱热成像摄像机调研》和《双光谱热成像的嵌入式落地》讲了热成像摄像机本身和工程接入，这篇专讲最后一环：怎么用温度场和光谱把问题找出来，以及为这件事该怎么选设备。顺序是：测温的物理 → 缺陷的热特征 → 行业判据 → 光谱手段 → 设备要求与选型 → 判读方法与自动化。</div><div class=post-card__tags><a href=/tags/%E7%83%AD%E6%88%90%E5%83%8F/ class=tag-chip>热成像</a>
-<a href=/tags/%E7%BA%A2%E5%A4%96%E6%B5%8B%E6%B8%A9/ class=tag-chip>红外测温</a>
-<a href=/tags/%E5%8F%91%E5%B0%84%E7%8E%87/ class=tag-chip>发射率</a>
-<a href=/tags/%E7%BC%BA%E9%99%B7%E8%AF%8A%E6%96%AD/ class=tag-chip>缺陷诊断</a>
-<a href=/tags/%E5%A4%9A%E5%85%89%E8%B0%B1/ class=tag-chip>多光谱</a>
-<a href=/tags/%E9%AB%98%E5%85%89%E8%B0%B1/ class=tag-chip>高光谱</a>
-<a href=/tags/%E6%A3%80%E6%B5%8B%E6%A0%87%E5%87%86/ class=tag-chip>检测标准</a>
-<a href=/tags/%E8%AE%BE%E5%A4%87%E9%80%89%E5%9E%8B/ class=tag-chip>设备选型</a></div><a href=/posts/physical-world/thermal-spectral-defect-detection/ class=post-card__read-more>继续阅读 →</a></article><article class=post-card><h2 class=post-card__title><a href=/posts/physical-world/multi-lens-camera-survey/>多目摄像头调研：从成像原理到活体识别模组对接</a></h2><div class=post-card__meta><time datetime=2026-10-29>October 29, 2026</time>
-<span class=post-card__reading-time>23 分钟阅读</span></div><div class=post-card__summary>把一只眼睛闭上，眼前的世界不会消失，但你对距离的判断立刻变得不可靠——轮流闭左右眼，眼前的东西还会"跳"。这个跳动的量叫视差（disparity），人脑拿它判断远近，双目摄像头拿它算距离。单张照片没有深度，所以"摄像头量距离、辨真假人脸"的本事，都要靠额外手段把深度找回来；多镜头是最直接的方案。手机人脸解锁、扫地机避障、车载环视、门禁刷脸模组，背后都是同一套原理。</div><div class=post-card__tags><a href=/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/ class=tag-chip>计算机视觉</a>
-<a href=/tags/%E5%8F%8C%E7%9B%AE%E8%A7%86%E8%A7%89/ class=tag-chip>双目视觉</a>
-<a href=/tags/%E6%B7%B1%E5%BA%A6%E7%9B%B8%E6%9C%BA/ class=tag-chip>深度相机</a>
-<a href=/tags/%E7%BB%93%E6%9E%84%E5%85%89/ class=tag-chip>结构光</a>
-<a href=/tags/tof/ class=tag-chip>ToF</a>
-<a href=/tags/%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB/ class=tag-chip>人脸识别</a>
-<a href=/tags/%E6%B4%BB%E4%BD%93%E6%A3%80%E6%B5%8B/ class=tag-chip>活体检测</a>
-<a href=/tags/%E4%B8%B2%E5%8F%A3%E5%8D%8F%E8%AE%AE/ class=tag-chip>串口协议</a>
-<a href=/tags/%E9%80%89%E5%9E%8B/ class=tag-chip>选型</a></div><a href=/posts/physical-world/multi-lens-camera-survey/ class=post-card__read-more>继续阅读 →</a></article></div><nav class=pagination aria-label=Pagination><a href=/page/2/ class=pagination__prev rel=prev>← 上一页</a>
+<a href=/tags/debian/ class=tag-chip>Debian</a></div><a href=/posts/incus/incus-what-and-why/ class=post-card__read-more>继续阅读 →</a></article></div><nav class=pagination aria-label=Pagination><a href=/page/2/ class=pagination__prev rel=prev>← 上一页</a>
 <span class=pagination__pages><a href=/ class=pagination__page>1</a>
 <a href=/page/2/ class=pagination__page>2</a>
 <span class="pagination__page pagination__page--active">3</span>
