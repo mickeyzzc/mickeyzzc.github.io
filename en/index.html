@@ -26,7 +26,7 @@
 </a><a href=/en/posts/telemetry/ class=sidebar-category-btn><span>Observability</span>
 <span class=sidebar-category-btn__count>28</span>
 </a><a href=/en/posts/mibee-oss/ class=sidebar-category-btn><span>Open Source</span>
-<span class=sidebar-category-btn__count>34</span>
+<span class=sidebar-category-btn__count>35</span>
 </a><a href=/en/posts/physical-world/ class=sidebar-category-btn><span>Physical World Development</span>
 <span class=sidebar-category-btn__count>36</span>
 </a><a href=/en/posts/programming/ class=sidebar-category-btn><span>Programming Learning</span>
@@ -41,7 +41,17 @@
 </a><a href=/en/tags/learning-notes/ class="tag-cloud__item tag-size-sm"><span>learning notes</span>
 </a><a href=/en/tags/onvif/ class="tag-cloud__item tag-size-sm"><span>onvif</span>
 </a><a href=/en/tags/incus/ class="tag-cloud__item tag-size-xs"><span>incus</span>
-</a><a href=/en/tags/linux/ class="tag-cloud__item tag-size-xs"><span>linux</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/en/posts/telemetry/mibeebell-mesh-delivery/>Mesh HA and Delivery: Leases, Silence Sync, and Channel Adapters</a></h2><div class=post-card__meta><time datetime=2026-12-11>December 11, 2026</time>
+</a><a href=/en/tags/linux/ class="tag-cloud__item tag-size-xs"><span>linux</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/en/posts/mibee-oss/mibeebell-v0.2.1-open-source/>MiBeeBell Goes Open Source: v0.2.1, the First Public Release</a></h2><div class=post-card__meta><time datetime=2026-12-11>December 11, 2026</time>
+<span class=post-card__reading-time>6 min read</span></div><div class=post-card__summary>The worst part of alerting is not the lack of notifications. It is too many of them. A camera pointed at a hallway fires dozens of motion alerts a night; one switch loses power and thirty devices go offline; alerts keep arriving during a maintenance window. The one that actually matters is usually buried in the pile.
+MiBeeBell exists for that: every system sends it events, it reduces the noise, and it delivers only the part worth interrupting you for to the channels you choose. The repository went public on 2026-12-10 under AGPL-3.0-only by default; v0.2.1 is the first release from the public repository.</div><div class=post-card__tags><a href=/en/tags/go/ class=tag-chip>Go</a>
+<a href=/en/tags/alerting/ class=tag-chip>Alerting</a>
+<a href=/en/tags/self-hosted/ class=tag-chip>Self-Hosted</a>
+<a href=/en/tags/open-source/ class=tag-chip>Open Source</a>
+<a href=/en/tags/notifications/ class=tag-chip>Notifications</a>
+<a href=/en/tags/fnos/ class=tag-chip>FnOS</a>
+<a href=/en/tags/docker/ class=tag-chip>Docker</a>
+<a href=/en/tags/sqlite/ class=tag-chip>SQLite</a>
+<a href=/en/tags/mqtt/ class=tag-chip>MQTT</a></div><a href=/en/posts/mibee-oss/mibeebell-v0.2.1-open-source/ class=post-card__read-more>Continue reading →</a></article><article class=post-card><h2 class=post-card__title><a href=/en/posts/telemetry/mibeebell-mesh-delivery/>Mesh HA and Delivery: Leases, Silence Sync, and Channel Adapters</a></h2><div class=post-card__meta><time datetime=2026-12-11>December 11, 2026</time>
 <span class=post-card__reading-time>11 min read</span></div><div class=post-card__summary>The worst failure mode for an alerting system is not an error. It is dying silently: once it goes quiet, every other failure goes unreported. MiBeeBell&rsquo;s availability therefore has to solve two independent problems: who is allowed to send, and how a send is not lost. The first is the mesh; the second is delivery.
 These two are often discussed together, and the result is that &ldquo;supports HA&rdquo; hides every failure branch that actually needs design. This post separates them. The mesh only guarantees that as long as one node is alive, someone can send. Delivery only guarantees that the notification which went out does not vanish because a channel hiccuped. For the overall shape, see Inside MiBeeBell.</div><div class=post-card__tags><a href=/en/tags/alerting/ class=tag-chip>Alerting</a>
 <a href=/en/tags/high-availability/ class=tag-chip>High Availability</a>
@@ -93,12 +103,7 @@ The timeline ends at v0.8.0, and the last release was about device archives. Thi
 <span class=post-card__reading-time>9 min read</span></div><div class=post-card__summary>The annoying part of playback is not finding a recording — it is the hitch halfway through: one segment ends, the picture goes black, the progress bar jumps back to rebuffer, and then the next segment catches up. Fragmented recordings make it worse: a few seconds per segment, hundreds of switches in an evening, each one reloading from scratch. At high playback speeds the whole thing barely holds together as one continuous stream.</div><div class=post-card__tags><a href=/en/tags/playback/ class=tag-chip>Playback</a>
 <a href=/en/tags/fmp4/ class=tag-chip>FMP4</a>
 <a href=/en/tags/streaming/ class=tag-chip>Streaming</a>
-<a href=/en/tags/open-source/ class=tag-chip>Open Source</a></div><a href=/en/posts/mibee-oss/mibeesteward-nvr-playback-timeline/ class=post-card__read-more>Continue reading →</a></article><article class=post-card><h2 class=post-card__title><a href=/en/posts/mibee-oss/mibeesteward-nvr-h265-wasm-fallback/>MiBeeNvr's H.265 WASM Live Playback: Honest Degradation Based on Decode Time</a></h2><div class=post-card__meta><time datetime=2026-11-17>November 17, 2026</time>
-<span class=post-card__reading-time>10 min read</span></div><div class=post-card__summary>Browser support for H.265 is patchy: WebRTC&rsquo;s WHEP track cannot carry H.265 at all, HTTP-FLV&rsquo;s mpegts.js cannot decode it, and HLS over MSE looks &ldquo;supported&rdquo; in quite a few browsers while silently dropping the fMP4 bytes and leaving the picture stuck at readyState=1 (HAVE_METADATA). Pick the wrong protocol for an H.265 camera and you get a black screen with a spinner.
-MiBeeNvr covers this path with a libde265 WASM software decoder: NAL units go into WASM, come out as YUV, are converted to RGBA, then render through Canvas2D or WebGL2/WebGPU. It does not need HTTPS — WebCodecs is undefined in a non-secure context — so plain HTTP can still play H.265. But software decoding moves the cost from the server to the viewer&rsquo;s CPU: a 4K stream measured about 0.2fps against a 15–25fps source. Once decode falls behind, the backlog grows and the viewer ends up looking at green or white concealment blocks across the lower half of the frame.</div><div class=post-card__tags><a href=/en/tags/h.265/ class=tag-chip>H.265</a>
-<a href=/en/tags/wasm/ class=tag-chip>WASM</a>
-<a href=/en/tags/streaming/ class=tag-chip>Streaming</a>
-<a href=/en/tags/open-source/ class=tag-chip>Open Source</a></div><a href=/en/posts/mibee-oss/mibeesteward-nvr-h265-wasm-fallback/ class=post-card__read-more>Continue reading →</a></article></div><nav class=pagination aria-label=Pagination><span class="pagination__prev pagination__prev--disabled">← Previous</span>
+<a href=/en/tags/open-source/ class=tag-chip>Open Source</a></div><a href=/en/posts/mibee-oss/mibeesteward-nvr-playback-timeline/ class=post-card__read-more>Continue reading →</a></article></div><nav class=pagination aria-label=Pagination><span class="pagination__prev pagination__prev--disabled">← Previous</span>
 <span class=pagination__pages><span class="pagination__page pagination__page--active">1</span>
 <a href=/en/page/2/ class=pagination__page>2</a>
 <a href=/en/page/3/ class=pagination__page>3</a>

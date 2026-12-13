@@ -26,7 +26,7 @@
 </a><a href=/en/posts/telemetry/ class=sidebar-category-btn><span>Observability</span>
 <span class=sidebar-category-btn__count>28</span>
 </a><a href=/en/posts/mibee-oss/ class=sidebar-category-btn><span>Open Source</span>
-<span class=sidebar-category-btn__count>34</span>
+<span class=sidebar-category-btn__count>35</span>
 </a><a href=/en/posts/physical-world/ class=sidebar-category-btn><span>Physical World Development</span>
 <span class=sidebar-category-btn__count>36</span>
 </a><a href=/en/posts/programming/ class=sidebar-category-btn><span>Programming Learning</span>
@@ -41,7 +41,13 @@
 </a><a href=/en/tags/learning-notes/ class="tag-cloud__item tag-size-sm"><span>learning notes</span>
 </a><a href=/en/tags/onvif/ class="tag-cloud__item tag-size-sm"><span>onvif</span>
 </a><a href=/en/tags/incus/ class="tag-cloud__item tag-size-xs"><span>incus</span>
-</a><a href=/en/tags/linux/ class="tag-cloud__item tag-size-xs"><span>linux</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/en/posts/incus/incus-two-node-cluster-quorum/>"Lose One, Lose All" Is a Myth: Getting the Small-Cluster Quorum Right</a></h2><div class=post-card__meta><time datetime=2026-11-03>November 3, 2026</time>
+</a><a href=/en/tags/linux/ class="tag-cloud__item tag-size-xs"><span>linux</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/en/posts/incus/incus-storage-memory-budget/>Storage Choices and Memory Budget on Small Machines</a></h2><div class=post-card__meta><time datetime=2026-11-04>November 4, 2026</time>
+<span class=post-card__reading-time>4 min read</span></div><div class=post-card__summary>The storage backend decides more than performance — it decides whether migration is a downtime event or a live one. That is the one sentence this post rests on. Along the way: the memory budget for a small box, because an uncapped ZFS ARC is a memory thief.
+The conclusion first incus move fundamentally means moving instance disks from A to B:
+If A and B share one storage (Ceph and friends), no data moves — only runtime state does → live migration, no downtime; With local disks on each node (my case), data is physically copied → downtime migration, seconds to tens of seconds for containers, longer for VMs. So the first storage question is not &ldquo;which is fastest&rdquo; but &ldquo;am I willing to pay Ceph&rsquo;s price for zero-downtime migration&rdquo;. My answer: no. Small boxes cannot carry Ceph&rsquo;s minimum of 3 monitors + OSDs, and &ldquo;no mutual replication&rdquo; makes its replication useless here. Accept the short downtime window on local disks — that is the entire cost.</div><div class=post-card__tags><a href=/en/tags/incus/ class=tag-chip>Incus</a>
+<a href=/en/tags/zfs/ class=tag-chip>ZFS</a>
+<a href=/en/tags/btrfs/ class=tag-chip>Btrfs</a>
+<a href=/en/tags/storage/ class=tag-chip>Storage</a></div><a href=/en/posts/incus/incus-storage-memory-budget/ class=post-card__read-more>Continue reading →</a></article><article class=post-card><h2 class=post-card__title><a href=/en/posts/incus/incus-two-node-cluster-quorum/>"Lose One, Lose All" Is a Myth: Getting the Small-Cluster Quorum Right</a></h2><div class=post-card__meta><time datetime=2026-11-03>November 3, 2026</time>
 <span class=post-card__reading-time>6 min read</span></div><div class=post-card__summary>Before committing to the cluster, the loudest warning I heard was: &ldquo;a small cluster has no fault tolerance — lose one, lose all.&rdquo; That is half right, and the wrong half decides the whole architecture. This post works through the Raft majority math and the two ways to harden the &ldquo;1 leader + N replicas&rdquo; shape.
 What the official docs actually say Incus cluster state lives in a Raft-replicated Cowsql database (the community continuation of dqlite). The official documentation is blunt:</div><div class=post-card__tags><a href=/en/tags/incus/ class=tag-chip>Incus</a>
 <a href=/en/tags/cluster/ class=tag-chip>Cluster</a>
@@ -104,11 +110,7 @@ What Incus actually is One sentence: system containers and virtual machines unde
 <a href=/en/tags/face-recognition/ class=tag-chip>Face Recognition</a>
 <a href=/en/tags/liveness-detection/ class=tag-chip>Liveness Detection</a>
 <a href=/en/tags/serial-protocols/ class=tag-chip>Serial Protocols</a>
-<a href=/en/tags/selection/ class=tag-chip>Selection</a></div><a href=/en/posts/physical-world/multi-lens-camera-survey/ class=post-card__read-more>Continue reading →</a></article><article class=post-card><h2 class=post-card__title><a href=/en/posts/telemetry/alert-tools-tech-research-2026/>Alerting Tools Technical Research: Core Implementations and the Case for Building Your Own (2026)</a></h2><div class=post-card__meta><time datetime=2026-10-28>October 28, 2026</time>
-<span class=post-card__reading-time>14 min read</span></div><div class=post-card__summary>I am planning to build an alerting / notification tool, and before writing any code I went through the technical implementations of the existing players: what the core mechanisms are, which designs can be borrowed directly, and whether each layer still has room for a newcomer. This is the research result, not a buying guide — the assessment is in the last section. All mechanisms were verified against source code or official docs (2026-10); star counts come from the GitHub API at the same point in time.</div><div class=post-card__tags><a href=/en/tags/alerting/ class=tag-chip>Alerting</a>
-<a href=/en/tags/on-call/ class=tag-chip>On-Call</a>
-<a href=/en/tags/notification-push/ class=tag-chip>Notification Push</a>
-<a href=/en/tags/technical-research/ class=tag-chip>Technical Research</a></div><a href=/en/posts/telemetry/alert-tools-tech-research-2026/ class=post-card__read-more>Continue reading →</a></article></div><nav class=pagination aria-label=Pagination><a href=/en/page/2/ class=pagination__prev rel=prev>← Previous</a>
+<a href=/en/tags/selection/ class=tag-chip>Selection</a></div><a href=/en/posts/physical-world/multi-lens-camera-survey/ class=post-card__read-more>Continue reading →</a></article></div><nav class=pagination aria-label=Pagination><a href=/en/page/2/ class=pagination__prev rel=prev>← Previous</a>
 <span class=pagination__pages><a href=/en/ class=pagination__page>1</a>
 <a href=/en/page/2/ class=pagination__page>2</a>
 <span class="pagination__page pagination__page--active">3</span>
