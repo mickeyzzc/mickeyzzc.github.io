@@ -36,12 +36,21 @@
 </a><a href=/en/tags/open-source/ class="tag-cloud__item tag-size-lg"><span>open source</span>
 </a><a href=/en/tags/rust/ class="tag-cloud__item tag-size-lg"><span>rust</span>
 </a><a href=/en/tags/nvr/ class="tag-cloud__item tag-size-md"><span>nvr</span>
-</a><a href=/en/tags/computer-vision/ class="tag-cloud__item tag-size-md"><span>computer vision</span>
-</a><a href=/en/tags/p2p/ class="tag-cloud__item tag-size-sm"><span>p2p</span>
+</a><a href=/en/tags/p2p/ class="tag-cloud__item tag-size-md"><span>p2p</span>
+</a><a href=/en/tags/computer-vision/ class="tag-cloud__item tag-size-sm"><span>computer vision</span>
 </a><a href=/en/tags/learning-notes/ class="tag-cloud__item tag-size-sm"><span>learning notes</span>
 </a><a href=/en/tags/linux/ class="tag-cloud__item tag-size-sm"><span>linux</span>
-</a><a href=/en/tags/onvif/ class="tag-cloud__item tag-size-xs"><span>onvif</span>
-</a><a href=/en/tags/incus/ class="tag-cloud__item tag-size-xs"><span>incus</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/en/posts/aihelper/embedded-agent-tool-calling/>Embedded Agents: Tool Calling and Constrained Decoding</a></h2><div class=post-card__meta><time datetime=2026-12-16>December 16, 2026</time>
+</a><a href=/en/tags/incus/ class="tag-cloud__item tag-size-xs"><span>incus</span>
+</a><a href=/en/tags/onvif/ class="tag-cloud__item tag-size-xs"><span>onvif</span></a></div></div><script>(function(){var e,t,n,o,s=document.querySelector(".tag-cloud__list");if(!s)return;for(e=Array.from(s.children),t=e.length-1;t>0;t--)n=Math.floor(Math.random()*(t+1)),s.appendChild(e[n]),o=e[t],e[t]=e[n],e[n]=o})()</script></div></aside><div class=sidebar-overlay id=sidebar-overlay></div><main><div class=post-list><article class=post-card><h2 class=post-card__title><a href=/en/posts/mibee-oss/mibee-nvr-v0.17.0/>MiBeeNvr v0.17.0: Hot Reload and Timeline Zoom</a></h2><div class=post-card__meta><time datetime=2026-12-22>December 22, 2026</time>
+<span class=post-card__reading-time>7 min read</span></div><div class=post-card__summary>Changing one setting should not require restarting the service. On an NVR it is a common operation, and a disruptive one: the timezone is wrong, retention needs a tweak, WebDAV should be off for a minute, and the answer is save, then restart. During the restart the live view drops and the segment being recorded is cut. v0.17.0 (2026-12-22, the winter solstice) removes that path: settings saved in the web UI apply immediately, and an active recording keeps running. Hand-edited YAML still needs a restart, and the UI marks what still does.</div><div class=post-card__tags><a href=/en/tags/mibeenvr/ class=tag-chip>MiBeeNvr</a>
+<a href=/en/tags/nvr/ class=tag-chip>NVR</a>
+<a href=/en/tags/hot-reload/ class=tag-chip>Hot Reload</a>
+<a href=/en/tags/timeline/ class=tag-chip>Timeline</a>
+<a href=/en/tags/ai-events/ class=tag-chip>AI Events</a>
+<a href=/en/tags/xiaomi-camera/ class=tag-chip>Xiaomi Camera</a>
+<a href=/en/tags/p2p/ class=tag-chip>P2P</a>
+<a href=/en/tags/go/ class=tag-chip>Go</a>
+<a href=/en/tags/open-source/ class=tag-chip>Open Source</a></div><a href=/en/posts/mibee-oss/mibee-nvr-v0.17.0/ class=post-card__read-more>Continue reading →</a></article><article class=post-card><h2 class=post-card__title><a href=/en/posts/aihelper/embedded-agent-tool-calling/>Embedded Agents: Tool Calling and Constrained Decoding</a></h2><div class=post-card__meta><time datetime=2026-12-16>December 16, 2026</time>
 <span class=post-card__reading-time>11 min read</span></div><div class=post-card__summary>How Embedded Agents Differ from Cloud Agents A cloud agent can assume the model calls tools reliably, context is long enough, and failures can be retried a few times. An embedded agent works with fixed memory, limited compute, and a power budget; the model is usually 0.3B-4B, and continuous runtime is bounded by temperature. It fits &ldquo;make one or two local decisions and call a local tool&rdquo; rather than open-ended multi-step planning.</div><div class=post-card__tags><a href=/en/tags/embedded/ class=tag-chip>Embedded</a>
 <a href=/en/tags/agent/ class=tag-chip>Agent</a>
 <a href=/en/tags/tool-calling/ class=tag-chip>Tool Calling</a>
@@ -105,13 +114,7 @@ What changes in use comes first; implementation and upgrade notes follow.</div><
 <a href=/en/tags/fnos/ class=tag-chip>FnOS</a>
 <a href=/en/tags/ffmpeg/ class=tag-chip>FFmpeg</a>
 <a href=/en/tags/go/ class=tag-chip>Go</a>
-<a href=/en/tags/open-source/ class=tag-chip>Open Source</a></div><a href=/en/posts/mibee-oss/mibee-nvr-v0.16.0/ class=post-card__read-more>Continue reading →</a></article><article class=post-card><h2 class=post-card__title><a href=/en/posts/aihelper/embedded-inference-toolchains/>Embedded Inference Toolchains: GGUF, LiteRT-LM, and ExecuTorch</a></h2><div class=post-card__meta><time datetime=2026-12-06>December 6, 2026</time>
-<span class=post-card__reading-time>11 min read</span></div><div class=post-card__summary>The Layers of a Toolchain Embedded inference is not copying a model file to a board; it is a five-stage pipeline from model source to device runtime, and each stage changes format, precision, and the backend that can run the result:
-mermaid flowchart TD S[Model source&lt;br/>HF / PyTorch] --> Q[Quantize & calibrate&lt;br/>QAT / PTQ] Q --> C[Compile&lt;br/>runtime artifact] C --> R[Runtime&lt;br/>CPU · GPU · NPU] R --> A[App interface&lt;br/>OpenAI-compatible / SDK] classDef task fill:#FFE0B2,stroke:#E65100,stroke-width:2px,color:#1A1A2E classDef core fill:#BBDEFB,stroke:#1565C0,stroke-width:2px,color:#1A1A2E classDef agent fill:#C8E6C9,stroke:#2E7D32,stroke-width:2px,color:#1A1A2E class S task class Q,C core class R agent class A core Model HF / PyTorch Quantize QAT / PTQ Compile .pte / .rknn / .hef Runtime CPU · GPU · NPU Tokens + tools OpenAI / SDK operator gap → CPU fallback A model moves through quantization and backend compilation before the device runs it; when an operator is unsupported, the runtime falls back to CPU and the performance numbers change. Different runtimes cover different stages. llama.cpp covers most of the middle three and reads GGUF directly; LiteRT-LM and ExecuTorch compile into their own formats first; vendor SDKs such as Hailo, Rockchip, and Qualcomm bind compilation and runtime together, with allowlists for model architectures, quantization, and operators.</div><div class=post-card__tags><a href=/en/tags/embedded/ class=tag-chip>Embedded</a>
-<a href=/en/tags/executorch/ class=tag-chip>ExecuTorch</a>
-<a href=/en/tags/litert/ class=tag-chip>LiteRT</a>
-<a href=/en/tags/llama.cpp/ class=tag-chip>Llama.cpp</a>
-<a href=/en/tags/npu/ class=tag-chip>NPU</a></div><a href=/en/posts/aihelper/embedded-inference-toolchains/ class=post-card__read-more>Continue reading →</a></article></div><nav class=pagination aria-label=Pagination><span class="pagination__prev pagination__prev--disabled">← Previous</span>
+<a href=/en/tags/open-source/ class=tag-chip>Open Source</a></div><a href=/en/posts/mibee-oss/mibee-nvr-v0.16.0/ class=post-card__read-more>Continue reading →</a></article></div><nav class=pagination aria-label=Pagination><span class="pagination__prev pagination__prev--disabled">← Previous</span>
 <span class=pagination__pages><span class="pagination__page pagination__page--active">1</span>
 <a href=/en/page/2/ class=pagination__page>2</a>
 <a href=/en/page/3/ class=pagination__page>3</a>
