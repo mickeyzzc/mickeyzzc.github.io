@@ -110,7 +110,7 @@
 </span></span></span><span class=line><span class=cl><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=c1>// 带错误处理的解析</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>invalid</span><span class=w> </span><span class=o>:=</span><span class=w> </span><span class=s>&#34;not a number&#34;</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>_</span><span class=p>,</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=p>=</span><span class=w> </span><span class=nx>strconv</span><span class=p>.</span><span class=nf>Atoi</span><span class=p>(</span><span class=nx>invalid</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>_</span><span class=p>,</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=nx>strconv</span><span class=p>.</span><span class=nf>Atoi</span><span class=p>(</span><span class=nx>invalid</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>if</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=o>!=</span><span class=w> </span><span class=kc>nil</span><span class=w> </span><span class=p>{</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nx>fmt</span><span class=p>.</span><span class=nf>Println</span><span class=p>(</span><span class=s>&#34;预期中的错误:&#34;</span><span class=p>,</span><span class=w> </span><span class=nx>err</span><span class=p>)</span><span class=w>              </span><span class=c1>// strconv.Atoi: parsing &#34;not a number&#34;: invalid syntax</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
@@ -372,7 +372,7 @@
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=c1>// JSON 解码（JSON → 结构体）</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>jsonStr</span><span class=w> </span><span class=o>:=</span><span class=w> </span><span class=s>`{&#34;name&#34;:&#34;Alice&#34;,&#34;age&#34;:25,&#34;hobbies&#34;:[&#34;swimming&#34;,&#34;travel&#34;]}`</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=kd>var</span><span class=w> </span><span class=nx>decoded</span><span class=w> </span><span class=nx>Person</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>err</span><span class=w> </span><span class=p>=</span><span class=w> </span><span class=nx>json</span><span class=p>.</span><span class=nf>Unmarshal</span><span class=p>([]</span><span class=nb>byte</span><span class=p>(</span><span class=nx>jsonStr</span><span class=p>),</span><span class=w> </span><span class=o>&amp;</span><span class=nx>decoded</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>err</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=nx>json</span><span class=p>.</span><span class=nf>Unmarshal</span><span class=p>([]</span><span class=nb>byte</span><span class=p>(</span><span class=nx>jsonStr</span><span class=p>),</span><span class=w> </span><span class=o>&amp;</span><span class=nx>decoded</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>if</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=o>!=</span><span class=w> </span><span class=kc>nil</span><span class=w> </span><span class=p>{</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nx>log</span><span class=p>.</span><span class=nf>Fatal</span><span class=p>(</span><span class=s>&#34;解码失败:&#34;</span><span class=p>,</span><span class=w> </span><span class=nx>err</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
@@ -380,7 +380,7 @@
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=c1>// {Name:Alice Age:25 Hobbies:[swimming travel]}</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=c1>// 流式解码（适用于大 JSON）</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>jsonStr</span><span class=w> </span><span class=p>=</span><span class=w> </span><span class=s>`{&#34;name&#34;:&#34;Charlie&#34;,&#34;age&#34;:35,&#34;hobbies&#34;:[&#34;music&#34;,&#34;gaming&#34;]}`</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>jsonStr</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=s>`{&#34;name&#34;:&#34;Charlie&#34;,&#34;age&#34;:35,&#34;hobbies&#34;:[&#34;music&#34;,&#34;gaming&#34;]}`</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>decoder</span><span class=w> </span><span class=o>:=</span><span class=w> </span><span class=nx>json</span><span class=p>.</span><span class=nf>NewDecoder</span><span class=p>(</span><span class=nx>strings</span><span class=p>.</span><span class=nf>NewReader</span><span class=p>(</span><span class=nx>jsonStr</span><span class=p>))</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=kd>var</span><span class=w> </span><span class=nx>streamDecoded</span><span class=w> </span><span class=nx>Person</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>if</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=o>:=</span><span class=w> </span><span class=nx>decoder</span><span class=p>.</span><span class=nf>Decode</span><span class=p>(</span><span class=o>&amp;</span><span class=nx>streamDecoded</span><span class=p>);</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=o>!=</span><span class=w> </span><span class=kc>nil</span><span class=w> </span><span class=p>{</span><span class=w>
@@ -616,7 +616,7 @@
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=c1>// 除零错误</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>_</span><span class=p>,</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=p>=</span><span class=w> </span><span class=nf>Divide</span><span class=p>(</span><span class=mi>10</span><span class=p>,</span><span class=w> </span><span class=mi>0</span><span class=p>)</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>_</span><span class=p>,</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=nf>Divide</span><span class=p>(</span><span class=mi>10</span><span class=p>,</span><span class=w> </span><span class=mi>0</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>if</span><span class=w> </span><span class=nx>err</span><span class=w> </span><span class=o>==</span><span class=w> </span><span class=kc>nil</span><span class=w> </span><span class=p>{</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nx>t</span><span class=p>.</span><span class=nf>Error</span><span class=p>(</span><span class=s>&#34;Divide(10, 0) 应该返回错误，但没有&#34;</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
@@ -822,8 +822,8 @@
 </span></span></span><span class=line><span class=cl><span class=w>
 </span></span></span><span class=line><span class=cl><span class=kd>func</span><span class=w> </span><span class=nf>Reverse</span><span class=p>(</span><span class=nx>s</span><span class=w> </span><span class=kt>string</span><span class=p>)</span><span class=w> </span><span class=kt>string</span><span class=w> </span><span class=p>{</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=nx>runes</span><span class=w> </span><span class=o>:=</span><span class=w> </span><span class=p>[]</span><span class=nb>rune</span><span class=p>(</span><span class=nx>s</span><span class=p>)</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>for</span><span class=w> </span><span class=nx>i</span><span class=p>,</span><span class=w> </span><span class=nx>j</span><span class=w> </span><span class=o>:=</span><span class=w> </span><span class=mi>0</span><span class=p>,</span><span class=w> </span><span class=nb>len</span><span class=p>(</span><span class=nx>runes</span><span class=p>)</span><span class=o>-</span><span class=mi>1</span><span class=p>;</span><span class=w> </span><span class=nx>i</span><span class=w> </span><span class=p>&lt;</span><span class=w> </span><span class=nx>j</span><span class=p>;</span><span class=w> </span><span class=nx>i</span><span class=p>,</span><span class=w> </span><span class=nx>j</span><span class=w> </span><span class=p>=</span><span class=w> </span><span class=nx>i</span><span class=o>+</span><span class=mi>1</span><span class=p>,</span><span class=w> </span><span class=nx>j</span><span class=o>-</span><span class=mi>1</span><span class=w> </span><span class=p>{</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nx>runes</span><span class=p>[</span><span class=nx>i</span><span class=p>],</span><span class=w> </span><span class=nx>runes</span><span class=p>[</span><span class=nx>j</span><span class=p>]</span><span class=w> </span><span class=p>=</span><span class=w> </span><span class=nx>runes</span><span class=p>[</span><span class=nx>j</span><span class=p>],</span><span class=w> </span><span class=nx>runes</span><span class=p>[</span><span class=nx>i</span><span class=p>]</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>for</span><span class=w> </span><span class=nx>i</span><span class=p>,</span><span class=w> </span><span class=nx>j</span><span class=w> </span><span class=o>:=</span><span class=w> </span><span class=mi>0</span><span class=p>,</span><span class=w> </span><span class=nb>len</span><span class=p>(</span><span class=nx>runes</span><span class=p>)</span><span class=o>-</span><span class=mi>1</span><span class=p>;</span><span class=w> </span><span class=nx>i</span><span class=w> </span><span class=p>&lt;</span><span class=w> </span><span class=nx>j</span><span class=p>;</span><span class=w> </span><span class=nx>i</span><span class=p>,</span><span class=w> </span><span class=nx>j</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=nx>i</span><span class=o>+</span><span class=mi>1</span><span class=p>,</span><span class=w> </span><span class=nx>j</span><span class=o>-</span><span class=mi>1</span><span class=w> </span><span class=p>{</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>        </span><span class=nx>runes</span><span class=p>[</span><span class=nx>i</span><span class=p>],</span><span class=w> </span><span class=nx>runes</span><span class=p>[</span><span class=nx>j</span><span class=p>]</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=nx>runes</span><span class=p>[</span><span class=nx>j</span><span class=p>],</span><span class=w> </span><span class=nx>runes</span><span class=p>[</span><span class=nx>i</span><span class=p>]</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=k>return</span><span class=w> </span><span class=nb>string</span><span class=p>(</span><span class=nx>runes</span><span class=p>)</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=p>}</span></span></span></code></pre></td></tr></table></div></div></div></div><div class=code-block-wrapper data-lang=go><div class=code-block-header><div class=code-block-meta><span class=code-language>go</span></div><button class=copy-button aria-label="Copy code">
@@ -1455,61 +1455,61 @@
 </span><span class=lnt>53
 </span><span class=lnt>54
 </span><span class=lnt>55
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-gdscript3 data-lang=gdscript3><span class=line><span class=cl><span class=n>myproject</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>cmd</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>app</span><span class=o>/</span>              <span class=c1># 主应用程序</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>└──</span> <span class=n>main</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>cli</span><span class=o>/</span>              <span class=c1># CLI 工具</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>       <span class=err>└──</span> <span class=n>main</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>internal</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>auth</span><span class=o>/</span>             <span class=c1># 内部认证包</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>├──</span> <span class=n>auth</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>└──</span> <span class=n>auth_test</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>database</span><span class=o>/</span>         <span class=c1># 内部数据库包</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>└──</span> <span class=n>db</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>config</span><span class=o>/</span>           <span class=c1># 内部配置包</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>       <span class=err>└──</span> <span class=n>config</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>pkg</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>api</span><span class=o>/</span>              <span class=c1># 可重用的 API 包</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>├──</span> <span class=n>api</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>└──</span> <span class=n>api_test</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>utils</span><span class=o>/</span>            <span class=c1># 通用工具</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>       <span class=err>└──</span> <span class=n>utils</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>api</span><span class=o>/</span>                  <span class=c1># API 定义</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>openapi</span><span class=o>.</span><span class=n>yaml</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>web</span><span class=o>/</span>                  <span class=c1># Web 资源</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=k>static</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>templates</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>configs</span><span class=o>/</span>              <span class=c1># 配置文件</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>config</span><span class=o>.</span><span class=n>yaml</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>config</span><span class=o>.</span><span class=n>dev</span><span class=o>.</span><span class=n>yaml</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>deployments</span><span class=o>/</span>          <span class=c1># 部署配置</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>docker</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>└──</span> <span class=n>Dockerfile</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>kubernetes</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>       <span class=err>└──</span> <span class=n>deployment</span><span class=o>.</span><span class=n>yaml</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>test</span><span class=o>/</span>                 <span class=c1># 额外测试</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>integration</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>│</span>   <span class=err>└──</span> <span class=n>integration_test</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>e2e</span><span class=o>/</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>       <span class=err>└──</span> <span class=n>e2e_test</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>docs</span><span class=o>/</span>                 <span class=c1># 文档</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>README</span><span class=o>.</span><span class=n>md</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>api</span><span class=o>.</span><span class=n>md</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>scripts</span><span class=o>/</span>              <span class=c1># 脚本</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>├──</span> <span class=n>build</span><span class=o>.</span><span class=n>sh</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>deploy</span><span class=o>.</span><span class=n>sh</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>tools</span><span class=o>/</span>                <span class=c1># 工具</span>
-</span></span><span class=line><span class=cl><span class=err>│</span>   <span class=err>└──</span> <span class=n>tools</span><span class=o>.</span><span class=n>go</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>go</span><span class=o>.</span><span class=n>mod</span>                <span class=c1># 模块定义</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>go</span><span class=o>.</span><span class=n>sum</span>                <span class=c1># 依赖校验</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>Makefile</span>              <span class=c1># 构建脚本</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>Dockerfile</span>            <span class=c1># Docker 镜像</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=n>docker</span><span class=o>-</span><span class=n>compose</span><span class=o>.</span><span class=n>yml</span>    <span class=c1># Docker Compose</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=o>.</span><span class=n>gitignore</span>            <span class=c1># Git 忽略文件</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=o>.</span><span class=n>editorconfig</span>         <span class=c1># 编辑器配置</span>
-</span></span><span class=line><span class=cl><span class=err>├──</span> <span class=o>.</span><span class=n>golangci</span><span class=o>.</span><span class=n>yml</span>         <span class=c1># Linter 配置</span>
-</span></span><span class=line><span class=cl><span class=err>└──</span> <span class=n>README</span><span class=o>.</span><span class=n>md</span>             <span class=c1># 项目说明</span></span></span></code></pre></td></tr></table></div></div></div></div><h3 id=目录说明>目录说明</h3><table><thead><tr><th>目录</th><th>用途</th><th>是否可外部导入</th></tr></thead><tbody><tr><td><code>cmd/</code></td><td>入口命令（每个子目录是一个可执行程序）</td><td>是</td></tr><tr><td><code>internal/</code></td><td>内部包（项目内部使用，外部无法导入）</td><td>否</td></tr><tr><td><code>pkg/</code></td><td>可重用的公共包</td><td>是</td></tr><tr><td><code>api/</code></td><td>API 定义（OpenAPI/Swagger）</td><td>-</td></tr><tr><td><code>web/</code></td><td>Web 资源（HTML/CSS/JS）</td><td>-</td></tr><tr><td><code>configs/</code></td><td>配置文件</td><td>-</td></tr><tr><td><code>deployments/</code></td><td>部署配置</td><td>-</td></tr><tr><td><code>test/</code></td><td>额外测试（集成测试、端到端测试）</td><td>-</td></tr><tr><td><code>docs/</code></td><td>文档</td><td>-</td></tr><tr><td><code>scripts/</code></td><td>构建和部署脚本</td><td>-</td></tr><tr><td><code>tools/</code></td><td>工具和依赖</td><td>-</td></tr></tbody></table><h3 id=makefile-示例>Makefile 示例</h3><div class=code-block-wrapper data-lang=makefile><div class=code-block-header><div class=code-block-meta><span class=code-language>makefile</span></div><button class=copy-button aria-label="Copy code">
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>myproject/
+</span></span><span class=line><span class=cl>├── cmd/
+</span></span><span class=line><span class=cl>│   ├── app/              # 主应用程序
+</span></span><span class=line><span class=cl>│   │   └── main.go
+</span></span><span class=line><span class=cl>│   └── cli/              # CLI 工具
+</span></span><span class=line><span class=cl>│       └── main.go
+</span></span><span class=line><span class=cl>├── internal/
+</span></span><span class=line><span class=cl>│   ├── auth/             # 内部认证包
+</span></span><span class=line><span class=cl>│   │   ├── auth.go
+</span></span><span class=line><span class=cl>│   │   └── auth_test.go
+</span></span><span class=line><span class=cl>│   ├── database/         # 内部数据库包
+</span></span><span class=line><span class=cl>│   │   └── db.go
+</span></span><span class=line><span class=cl>│   └── config/           # 内部配置包
+</span></span><span class=line><span class=cl>│       └── config.go
+</span></span><span class=line><span class=cl>├── pkg/
+</span></span><span class=line><span class=cl>│   ├── api/              # 可重用的 API 包
+</span></span><span class=line><span class=cl>│   │   ├── api.go
+</span></span><span class=line><span class=cl>│   │   └── api_test.go
+</span></span><span class=line><span class=cl>│   └── utils/            # 通用工具
+</span></span><span class=line><span class=cl>│       └── utils.go
+</span></span><span class=line><span class=cl>├── api/                  # API 定义
+</span></span><span class=line><span class=cl>│   └── openapi.yaml
+</span></span><span class=line><span class=cl>├── web/                  # Web 资源
+</span></span><span class=line><span class=cl>│   ├── static/
+</span></span><span class=line><span class=cl>│   └── templates/
+</span></span><span class=line><span class=cl>├── configs/              # 配置文件
+</span></span><span class=line><span class=cl>│   ├── config.yaml
+</span></span><span class=line><span class=cl>│   └── config.dev.yaml
+</span></span><span class=line><span class=cl>├── deployments/          # 部署配置
+</span></span><span class=line><span class=cl>│   ├── docker/
+</span></span><span class=line><span class=cl>│   │   └── Dockerfile
+</span></span><span class=line><span class=cl>│   └── kubernetes/
+</span></span><span class=line><span class=cl>│       └── deployment.yaml
+</span></span><span class=line><span class=cl>├── test/                 # 额外测试
+</span></span><span class=line><span class=cl>│   ├── integration/
+</span></span><span class=line><span class=cl>│   │   └── integration_test.go
+</span></span><span class=line><span class=cl>│   └── e2e/
+</span></span><span class=line><span class=cl>│       └── e2e_test.go
+</span></span><span class=line><span class=cl>├── docs/                 # 文档
+</span></span><span class=line><span class=cl>│   ├── README.md
+</span></span><span class=line><span class=cl>│   └── api.md
+</span></span><span class=line><span class=cl>├── scripts/              # 脚本
+</span></span><span class=line><span class=cl>│   ├── build.sh
+</span></span><span class=line><span class=cl>│   └── deploy.sh
+</span></span><span class=line><span class=cl>├── tools/                # 工具
+</span></span><span class=line><span class=cl>│   └── tools.go
+</span></span><span class=line><span class=cl>├── go.mod                # 模块定义
+</span></span><span class=line><span class=cl>├── go.sum                # 依赖校验
+</span></span><span class=line><span class=cl>├── Makefile              # 构建脚本
+</span></span><span class=line><span class=cl>├── Dockerfile            # Docker 镜像
+</span></span><span class=line><span class=cl>├── docker-compose.yml    # Docker Compose
+</span></span><span class=line><span class=cl>├── .gitignore            # Git 忽略文件
+</span></span><span class=line><span class=cl>├── .editorconfig         # 编辑器配置
+</span></span><span class=line><span class=cl>├── .golangci.yml         # Linter 配置
+</span></span><span class=line><span class=cl>└── README.md             # 项目说明</span></span></code></pre></td></tr></table></div></div></div></div><h3 id=目录说明>目录说明</h3><table><thead><tr><th>目录</th><th>用途</th><th>是否可外部导入</th></tr></thead><tbody><tr><td><code>cmd/</code></td><td>入口命令（每个子目录是一个可执行程序）</td><td>是</td></tr><tr><td><code>internal/</code></td><td>内部包（项目内部使用，外部无法导入）</td><td>否</td></tr><tr><td><code>pkg/</code></td><td>可重用的公共包</td><td>是</td></tr><tr><td><code>api/</code></td><td>API 定义（OpenAPI/Swagger）</td><td>-</td></tr><tr><td><code>web/</code></td><td>Web 资源（HTML/CSS/JS）</td><td>-</td></tr><tr><td><code>configs/</code></td><td>配置文件</td><td>-</td></tr><tr><td><code>deployments/</code></td><td>部署配置</td><td>-</td></tr><tr><td><code>test/</code></td><td>额外测试（集成测试、端到端测试）</td><td>-</td></tr><tr><td><code>docs/</code></td><td>文档</td><td>-</td></tr><tr><td><code>scripts/</code></td><td>构建和部署脚本</td><td>-</td></tr><tr><td><code>tools/</code></td><td>工具和依赖</td><td>-</td></tr></tbody></table><h3 id=makefile-示例>Makefile 示例</h3><div class=code-block-wrapper data-lang=makefile><div class=code-block-header><div class=code-block-meta><span class=code-language>makefile</span></div><button class=copy-button aria-label="Copy code">
 <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
 <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button></div><div class=code-block-body><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
 </span><span class=lnt> 2

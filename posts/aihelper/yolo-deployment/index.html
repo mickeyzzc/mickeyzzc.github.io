@@ -620,34 +620,34 @@
 </span><span class=lnt>27
 </span><span class=lnt>28
 </span><span class=lnt>29
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=c># 阶段一：依赖安装</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>python:3.11-slim</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>builder</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>COPY</span> requirements.txt .<span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>RUN</span> pip install --no-cache-dir -r requirements.txt<span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 阶段二：运行镜像（最小化）</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>python:3.11-slim</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>RUN</span> apt-get update <span class=o>&amp;&amp;</span> apt-get install -y --no-install-recommends <span class=se>\
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=c># 阶段一：依赖安装</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>python:3.11-slim</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>builder</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span><span class=w> </span>requirements.txt .<span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span><span class=w> </span>pip install --no-cache-dir -r requirements.txt<span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=c># 阶段二：运行镜像（最小化）</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>python:3.11-slim</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span><span class=w> </span>apt-get update <span class=o>&amp;&amp;</span> apt-get install -y --no-install-recommends <span class=se>\
 </span></span></span><span class=line><span class=cl>    libgomp1 libglib2.0-0 libgl1-mesa-glx <span class=o>&amp;&amp;</span> <span class=se>\
-</span></span></span><span class=line><span class=cl>    rm -rf /var/lib/apt/lists/*<span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>builder /usr/local/lib/python3.11/site-packages <span class=se>\
-</span></span></span><span class=line><span class=cl>     /usr/local/lib/python3.11/site-packages<span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 内建模型文件</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>COPY</span> yolo26n.onnx /app/models/<span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 推理服务代码</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>COPY</span> serve.py /app/<span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl>    rm -rf /var/lib/apt/lists/*<span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span><span class=w> </span>--from<span class=o>=</span>builder /usr/local/lib/python3.11/site-packages <span class=se>\
+</span></span></span><span class=line><span class=cl>     /usr/local/lib/python3.11/site-packages<span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=c># 内建模型文件</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span><span class=w> </span>yolo26n.onnx /app/models/<span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=c># 推理服务代码</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span><span class=w> </span>serve.py /app/<span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
 </span></span></span><span class=line><span class=cl><span class=k>HEALTHCHECK</span> --interval<span class=o>=</span>30s --timeout<span class=o>=</span>3s --retries<span class=o>=</span><span class=m>3</span> <span class=se>\
-</span></span></span><span class=line><span class=cl>    <span class=k>CMD</span> python -c <span class=s2>&#34;import urllib.request; urllib.request.urlopen(&#39;http://localhost:8000/health&#39;)&#34;</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>8000</span><span class=err>
+</span></span></span><span class=line><span class=cl>    <span class=k>CMD</span><span class=w> </span>python -c <span class=s2>&#34;import urllib.request; urllib.request.urlopen(&#39;http://localhost:8000/health&#39;)&#34;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>8000</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=k>CMD</span> <span class=p>[</span><span class=s2>&#34;python&#34;</span><span class=p>,</span> <span class=s2>&#34;serve.py&#34;</span><span class=p>]</span></span></span></code></pre></td></tr></table></div></div></div></div><h3 id=docker-compose-编排>docker-compose 编排</h3><div class=code-block-wrapper data-lang=yaml><div class=code-block-header><div class=code-block-meta><span class=code-language>yaml</span></div><button class=copy-button aria-label="Copy code">
 <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
 <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button></div><div class=code-block-body><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
@@ -876,10 +876,10 @@
 </span></span></span><span class=line><span class=cl><span class=kt>float</span><span class=o>[][][][]</span><span class=w> </span><span class=n>input</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=n>preprocess</span><span class=p>(</span><span class=n>bitmap</span><span class=p>);</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>
 </span></span></span><span class=line><span class=cl><span class=c1>// 推理</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=kt>float</span><span class=o>[][]</span><span class=w> </span><span class=n>output</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=k>new</span><span class=w> </span><span class=kt>float</span><span class=o>[</span><span class=n>1</span><span class=o>][</span><span class=n>8400</span><span class=o>][</span><span class=n>85</span><span class=o>]</span><span class=p>;</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=kt>float</span><span class=o>[][]</span><span class=w> </span><span class=n>output</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=k>new</span><span class=w> </span><span class=kt>float</span><span class=o>[</span><span class=mi>1</span><span class=o>][</span><span class=mi>8400</span><span class=o>][</span><span class=mi>85</span><span class=o>]</span><span class=p>;</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=n>interpreter</span><span class=p>.</span><span class=na>run</span><span class=p>(</span><span class=n>input</span><span class=p>,</span><span class=w> </span><span class=n>output</span><span class=p>);</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>
-</span></span></span><span class=line><span class=cl><span class=o>//</span><span class=w> </span><span class=n>YOLO26优势</span><span class=err>：</span><span class=n>无NMS</span><span class=err>，</span><span class=n>Java后处理代码大幅简化</span></span></span></code></pre></td></tr></table></div></div></div></div><h2 id=web-端部署>Web 端部署</h2><h3 id=onnx-runtime-web>ONNX Runtime Web</h3><div class=code-block-wrapper data-lang=javascript><div class=code-block-header><div class=code-block-meta><span class=code-language>javascript</span></div><button class=copy-button aria-label="Copy code">
+</span></span></span><span class=line><span class=cl><span class=c1>// YOLO26优势：无NMS，Java后处理代码大幅简化</span></span></span></code></pre></td></tr></table></div></div></div></div><h2 id=web-端部署>Web 端部署</h2><h3 id=onnx-runtime-web>ONNX Runtime Web</h3><div class=code-block-wrapper data-lang=javascript><div class=code-block-header><div class=code-block-meta><span class=code-language>javascript</span></div><button class=copy-button aria-label="Copy code">
 <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
 <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button></div><div class=code-block-body><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
 </span><span class=lnt> 2

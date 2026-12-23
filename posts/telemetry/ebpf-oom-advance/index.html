@@ -225,7 +225,7 @@
 </span></span></span><span class=line><span class=cl><span class=w>            </span><span class=p>}</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>            </span><span class=c1>// 读取当前值，计算 delta</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>            </span><span class=c1>// ... 更新速率指标</span><span class=w>
-</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nx>key</span><span class=w> </span><span class=p>=</span><span class=w> </span><span class=nx>currVal</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>            </span><span class=nx>key</span><span class=w> </span><span class=o>=</span><span class=w> </span><span class=nx>currVal</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>        </span><span class=p>}</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=w>    </span><span class=p>}</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=p>}</span></span></span></code></pre></td></tr></table></div></div></div></div><h2 id=用-rust-aya-实现-oom-监控>用 Rust Aya 实现 OOM 监控</h2><p>Rust 的 eBPF 生态以 Aya 框架为代表——纯 Rust 实现，不依赖 libbpf，类型安全，开发体验出色。下面用 Aya 重写 OOM 事件监控程序。</p><h3 id=ebpf-内核态rust>eBPF 内核态（Rust）</h3><p>Aya 的 eBPF 程序用 Rust 编写，通过属性宏来定义 map 和 hook 点：</p><div class=code-block-wrapper data-lang=rust><div class=code-block-header><div class=code-block-meta><span class=code-language>rust</span></div><button class=copy-button aria-label="Copy code">

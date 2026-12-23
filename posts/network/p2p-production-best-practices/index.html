@@ -656,27 +656,27 @@
 </span><span class=lnt>20
 </span><span class=lnt>21
 </span><span class=lnt>22
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=c># 多阶段构建</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>rust:1.78-slim</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>builder</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>COPY</span> Cargo.toml Cargo.lock ./<span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>COPY</span> src ./src<span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>RUN</span> cargo build --release<span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 运行阶段</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>gcr.io/distroless/cc-debian12</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>COPY</span> --from<span class=o>=</span>builder /app/target/release/p2p-node /app/p2p-node<span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># P2P 端口</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>4001/tcp</span>   <span class=c1># libp2p 传输</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>4001/udp</span>   <span class=c1># QUIC 传输</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>9100/tcp</span>   <span class=c1># Prometheus metrics</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
-</span></span></span><span class=line><span class=cl><span class=c># 健康检查</span><span class=err>
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-dockerfile data-lang=dockerfile><span class=line><span class=cl><span class=c># 多阶段构建</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>rust:1.78-slim</span><span class=w> </span><span class=k>AS</span><span class=w> </span><span class=s>builder</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span><span class=w> </span>Cargo.toml Cargo.lock ./<span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span><span class=w> </span>src ./src<span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>RUN</span><span class=w> </span>cargo build --release<span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=c># 运行阶段</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>FROM</span><span class=w> </span><span class=s>gcr.io/distroless/cc-debian12</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>WORKDIR</span><span class=w> </span><span class=s>/app</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>COPY</span><span class=w> </span>--from<span class=o>=</span>builder /app/target/release/p2p-node /app/p2p-node<span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=c># P2P 端口</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>4001/tcp</span><span class=w>   </span><span class=c># libp2p 传输</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>4001/udp</span><span class=w>   </span><span class=c># QUIC 传输</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=k>EXPOSE</span><span class=w> </span><span class=s>9100/tcp</span><span class=w>   </span><span class=c># Prometheus metrics</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
+</span></span></span><span class=line><span class=cl><span class=c># 健康检查</span><span class=w>
 </span></span></span><span class=line><span class=cl><span class=k>HEALTHCHECK</span> --interval<span class=o>=</span>30s --timeout<span class=o>=</span>5s --start-period<span class=o>=</span>10s --retries<span class=o>=</span><span class=m>3</span> <span class=se>\
-</span></span></span><span class=line><span class=cl>    CMD <span class=o>[</span><span class=s2>&#34;/app/p2p-node&#34;</span>, <span class=s2>&#34;health&#34;</span><span class=o>]</span><span class=err>
-</span></span></span><span class=line><span class=cl><span class=err>
+</span></span></span><span class=line><span class=cl>    CMD <span class=o>[</span><span class=s2>&#34;/app/p2p-node&#34;</span>, <span class=s2>&#34;health&#34;</span><span class=o>]</span><span class=w>
+</span></span></span><span class=line><span class=cl><span class=w>
 </span></span></span><span class=line><span class=cl><span class=k>ENTRYPOINT</span> <span class=p>[</span><span class=s2>&#34;/app/p2p-node&#34;</span><span class=p>]</span></span></span></code></pre></td></tr></table></div></div></div></div><p>推荐使用 <code>distroless</code> 基础镜像减少攻击面。P2P 端口需要在 Docker 运行时映射：</p><div class=code-block-wrapper data-lang=yaml><div class=code-block-header><div class=code-block-meta><span class=code-language>yaml</span></div><button class=copy-button aria-label="Copy code">
 <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
 <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button></div><div class=code-block-body><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
